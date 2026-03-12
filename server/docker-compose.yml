@@ -1,0 +1,46 @@
+# ─── MVMS Backend — Docker Compose (Air-Gapped Ready) ────────────────────────
+# Usage: docker compose up -d
+# This starts PostgreSQL + Redis for local development.
+# The Node.js server runs OUTSIDE Docker during dev (npm run dev).
+
+services:
+  # ─── PostgreSQL 17 ─────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:17-alpine
+    container_name: mvms-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mvms
+      POSTGRES_USER: mvms_admin
+      POSTGRES_PASSWORD: mvms_secret_2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - mvms_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mvms_admin -d mvms"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Redis 7 ───────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: mvms-redis
+    restart: unless-stopped
+    command: redis-server --requirepass mvms_redis_secret --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - mvms_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "mvms_redis_secret", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mvms_pg_data:
+    driver: local
+  mvms_redis_data:
+    driver: local

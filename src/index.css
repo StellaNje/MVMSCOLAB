@@ -1,0 +1,338 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  KDF FLAG COLOUR PALETTE
+  ─────────────────────────────────────────────────────────────────────
+  Crimson Red  (top band)    : #9B1C1C  → oklch(0.40 0.18 25)
+  Sky Blue     (mid band)    : #7BAFD4  → oklch(0.68 0.09 220)
+  Dark Navy    (bottom band) : #1A3A6B  → oklch(0.28 0.09 255)
+  Forest Green (KE flag)     : #006600  → oklch(0.42 0.17 145)
+  Black        (KE flag)     : #0D0D0D
+  Gold/Eagle                 : #C8960C  → oklch(0.70 0.14 75)
+  White                      : #FFFFFF
+  ─────────────────────────────────────────────────────────────────────
+*/
+
+:root {
+  --radius: 0.5rem;
+
+  /* ── Page background: very light sky-blue tint ── */
+  --background: oklch(0.97 0.008 220);
+  --foreground: oklch(0.14 0.03 255);
+
+  /* ── Cards & Popovers: white ── */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.14 0.03 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.14 0.03 255);
+
+  /* ── Primary: KDF Dark Navy (bottom band) ── */
+  --primary: oklch(0.28 0.09 255);
+  --primary-foreground: oklch(0.97 0.004 220);
+
+  /* ── Secondary: light sky-blue tint ── */
+  --secondary: oklch(0.90 0.03 220);
+  --secondary-foreground: oklch(0.28 0.09 255);
+
+  /* ── Muted: pale blue-grey ── */
+  --muted: oklch(0.93 0.012 220);
+  --muted-foreground: oklch(0.50 0.03 240);
+
+  /* ── Accent: KDF Gold (eagle) ── */
+  --accent: oklch(0.70 0.14 75);
+  --accent-foreground: oklch(0.14 0.03 255);
+
+  /* ── Destructive: KDF Crimson Red (top band) ── */
+  --destructive: oklch(0.40 0.18 25);
+  --destructive-foreground: oklch(0.97 0 0);
+
+  --border: oklch(0.86 0.015 220);
+  --input: oklch(0.86 0.015 220);
+  --ring: oklch(0.28 0.09 255);
+
+  /* ── Charts: Navy, Sky Blue, Gold, Crimson, Forest Green ── */
+  --chart-1: oklch(0.28 0.09 255);
+  /* Dark Navy */
+  --chart-2: oklch(0.68 0.09 220);
+  /* Sky Blue */
+  --chart-3: oklch(0.70 0.14 75);
+  /* Gold */
+  --chart-4: oklch(0.40 0.18 25);
+  /* Crimson Red */
+  --chart-5: oklch(0.42 0.17 145);
+  /* Forest Green */
+
+  /* ── Sidebar: KDF Dark Navy ── */
+  --sidebar: oklch(0.18 0.06 255);
+  --sidebar-foreground: oklch(0.92 0.01 220);
+  --sidebar-primary: oklch(0.70 0.14 75);
+  /* Gold accent */
+  --sidebar-primary-foreground: oklch(0.14 0.03 255);
+  --sidebar-accent: oklch(0.25 0.07 255);
+  --sidebar-accent-foreground: oklch(0.92 0.01 220);
+  --sidebar-border: oklch(0.30 0.07 255);
+  --sidebar-ring: oklch(0.70 0.14 75);
+
+  /* ── KDF custom tokens ── */
+  --kdf-crimson: oklch(0.40 0.18 25);
+  --kdf-sky: oklch(0.68 0.09 220);
+  --kdf-navy: oklch(0.28 0.09 255);
+  --kdf-gold: oklch(0.70 0.14 75);
+  --kdf-green: oklch(0.42 0.17 145);
+}
+
+.dark {
+  --background: oklch(0.12 0.04 255);
+  --foreground: oklch(0.92 0.01 220);
+  --card: oklch(0.16 0.05 255);
+  --card-foreground: oklch(0.92 0.01 220);
+  --popover: oklch(0.16 0.05 255);
+  --popover-foreground: oklch(0.92 0.01 220);
+  --primary: oklch(0.70 0.14 75);
+  --primary-foreground: oklch(0.12 0.04 255);
+  --secondary: oklch(0.22 0.06 255);
+  --secondary-foreground: oklch(0.92 0.01 220);
+  --muted: oklch(0.20 0.05 255);
+  --muted-foreground: oklch(0.62 0.02 240);
+  --accent: oklch(0.70 0.14 75);
+  --accent-foreground: oklch(0.12 0.04 255);
+  --destructive: oklch(0.55 0.20 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.25 0.06 255);
+  --input: oklch(0.25 0.06 255);
+  --ring: oklch(0.70 0.14 75);
+  --chart-1: oklch(0.70 0.14 75);
+  --chart-2: oklch(0.68 0.09 220);
+  --chart-3: oklch(0.40 0.18 25);
+  --chart-4: oklch(0.42 0.17 145);
+  --chart-5: oklch(0.50 0.12 255);
+  --sidebar: oklch(0.10 0.04 255);
+  --sidebar-foreground: oklch(0.88 0.01 220);
+  --sidebar-primary: oklch(0.70 0.14 75);
+  --sidebar-primary-foreground: oklch(0.12 0.04 255);
+  --sidebar-accent: oklch(0.18 0.06 255);
+  --sidebar-accent-foreground: oklch(0.88 0.01 220);
+  --sidebar-border: oklch(0.22 0.06 255);
+  --sidebar-ring: oklch(0.70 0.14 75);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Rajdhani', 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer utilities {
+  .font-military {
+    font-family: 'Rajdhani', 'Inter', sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* KDF colour utility classes */
+  .kdf-crimson {
+    color: var(--kdf-crimson);
+  }
+
+  .kdf-sky {
+    color: var(--kdf-sky);
+  }
+
+  .kdf-navy {
+    color: var(--kdf-navy);
+  }
+
+  .kdf-gold {
+    color: var(--kdf-gold);
+  }
+
+  .kdf-green {
+    color: var(--kdf-green);
+  }
+
+  .bg-kdf-crimson {
+    background-color: var(--kdf-crimson);
+  }
+
+  .bg-kdf-sky {
+    background-color: var(--kdf-sky);
+  }
+
+  .bg-kdf-navy {
+    background-color: var(--kdf-navy);
+  }
+
+  .bg-kdf-gold {
+    background-color: var(--kdf-gold);
+  }
+
+  .bg-kdf-green {
+    background-color: var(--kdf-green);
+  }
+
+  /* KDF flag stripe divider */
+  .kdf-flag-stripe {
+    background: linear-gradient(to bottom,
+        oklch(0.40 0.18 25) 0%,
+        oklch(0.40 0.18 25) 33.3%,
+        oklch(0.68 0.09 220) 33.3%,
+        oklch(0.68 0.09 220) 66.6%,
+        oklch(0.28 0.09 255) 66.6%,
+        oklch(0.28 0.09 255) 100%);
+  }
+
+  /* Status badges */
+  .status-badge-checked_in {
+    @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400;
+  }
+
+  .status-badge-checked_out {
+    @apply bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300;
+  }
+
+  .status-badge-pre_registered {
+    @apply bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-400;
+  }
+
+  .status-badge-denied {
+    @apply bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400;
+  }
+
+  .status-badge-pending {
+    @apply bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400;
+  }
+
+  .status-badge-approved {
+    @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400;
+  }
+
+  .status-badge-cancelled {
+    @apply bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400;
+  }
+
+  /* KDF gradient header */
+  .military-gradient {
+    background: linear-gradient(135deg,
+        oklch(0.18 0.06 255) 0%,
+        oklch(0.28 0.09 255) 60%,
+        oklch(0.40 0.18 25) 100%);
+  }
+
+  /* KDF card accent border */
+  .kdf-card-accent {
+    border-left: 4px solid var(--kdf-gold);
+  }
+
+  .kdf-card-accent-red {
+    border-left: 4px solid var(--kdf-crimson);
+  }
+
+  .kdf-card-accent-sky {
+    border-left: 4px solid var(--kdf-sky);
+  }
+
+  .kdf-card-accent-green {
+    border-left: 4px solid var(--kdf-green);
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+}

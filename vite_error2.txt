@@ -1,0 +1,25 @@
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 3058 modules transformed.
+[31m✗[39m Build failed in 6.29s
+[31merror during build:
+[31msrc/components/MvmsLayout.tsx (3:13): "getRoleLabel" is not exported by "src/lib/utils.ts", imported by "src/components/MvmsLayout.tsx".[31m
+file: [36mC:/Users/Admin/military/MVMS/src/components/MvmsLayout.tsx:3:13[31m
+[33m
+1: import { useAuth } from "@/_core/hooks/useAuth";
+2: import { getLoginUrl } from "@/const";
+3: import { cn, getRoleLabel } from "@/lib/utils";
+                ^
+4: import {
+5:   Bell, ChevronRight, ClipboardList, FileBarChart2, HardHat, LayoutDashboard,
+[31m
+    at getRollupError (file:///C:/Users/Admin/military/MVMS/node_modules/rollup/dist/es/shared/parseAst.js:402:41)
+    at error (file:///C:/Users/Admin/military/MVMS/node_modules/rollup/dist/es/shared/parseAst.js:398:42)
+    at Module.error (file:///C:/Users/Admin/military/MVMS/node_modules/rollup/dist/es/shared/node-entry.js:17040:16)
+    at Module.traceVariable (file:///C:/Users/Admin/military/MVMS/node_modules/rollup/dist/es/shared/node-entry.js:17452:29)
+    at ModuleScope.findVariable (file:///C:/Users/Admin/military/MVMS/node_modules/rollup/dist/es/shared/node-entry.js:15070:39)
+    at FunctionScope.findVariable (file:///C:/Users/Admin/military/MVMS/node_modules/rollup/dist/es/shared/node-entry.js:5673:38)
+    at FunctionBodyScope.findVariable (file:///C:/Users/Admin/military/MVMS/node_modules/rollup/dist/es/shared/node-entry.js:5673:38)
+    at ReturnValueScope.findVariable (file:///C:/Users/Admin/military/MVMS/node_modules/rollup/dist/es/shared/node-entry.js:5673:38)
+    at FunctionBodyScope.findVariable (file:///C:/Users/Admin/military/MVMS/node_modules/rollup/dist/es/shared/node-entry.js:5673:38)
+    at Identifier.bind (file:///C:/Users/Admin/military/MVMS/node_modules/rollup/dist/es/shared/node-entry.js:5447:40)[39m

@@ -1,0 +1,74 @@
+# ─── MVMS Production Deployment — Air-gapped Ready ───────────────────────────
+# Usage:
+#   1. Load images from tarballs (Air-gapped step)
+#      docker load -i postgres-17-alpine.tar
+#      docker load -i redis-7-alpine.tar
+#      docker load -i mvms-backend-prod.tar
+#   2. Run: docker-compose -f docker-compose.prod.yml up -d
+
+services:
+  # ─── PostgreSQL 17 (Production) ────────────────────────────────────────────
+  postgres:
+    image: postgres:17-alpine
+    container_name: mvms-postgres-prod
+    restart: always
+    environment:
+      POSTGRES_DB: mvms
+      POSTGRES_USER: mvms_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mvms_secret_prod_secure}
+    volumes:
+      - mvms_pg_prod_data:/var/lib/postgresql/data
+    networks:
+      - mvms_internal
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U mvms_admin -d mvms" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Redis 7 (Production) ──────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: mvms-redis-prod
+    restart: always
+    command: redis-server --requirepass ${REDIS_PASSWORD:-mvms_redis_prod_secure} --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    volumes:
+      - mvms_redis_prod_data:/data
+    networks:
+      - mvms_internal
+    healthcheck:
+      test: [ "CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-mvms_redis_prod_secure}", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── MVMS Backend (Production) ──────────────────────────────────────────────
+  backend:
+    image: mvms-backend:latest
+    container_name: mvms-server-prod
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgresql://mvms_admin:${POSTGRES_PASSWORD:-mvms_secret_prod_secure}@postgres:5432/mvms
+      REDIS_URL: redis://:${REDIS_PASSWORD:-mvms_redis_prod_secure}@redis:6379
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      PII_ENCRYPTION_KEY: ${PII_ENCRYPTION_KEY}
+    ports:
+      - "3001:3001"
+    networks:
+      - mvms_internal
+
+networks:
+  mvms_internal:
+    driver: bridge
+
+volumes:
+  mvms_pg_prod_data:
+  mvms_redis_prod_data:
